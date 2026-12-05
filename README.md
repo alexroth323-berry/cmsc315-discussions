@@ -1,33 +1,18 @@
-# CMSC 315: Data Structures and Algorithms — Discussion Exercises
+# Unit 8 Discussion: Breadth-First Search (BFS)
 
-Welcome! This repository serves as a centralized archive for my weekly programming discussion posts, implementations, and code experiments throughout **CMSC 315 (Data Structures and Analysis)**.
+## Overview
 
----
+This assignment explored graph traversal using Breadth-First Search (BFS) in Python with an adjacency list representation.
 
-## Repository Structure & Navigation
+## Implementation Summary
 
-To keep the project clean and modular, each unit's code and accompanying write-ups are organized into dedicated feature branches rather than cluttering the root directory.
+- Built an adjacency list graph modeling a streaming recommendation network with users and content nodes connected by shared viewing and recommendation links.
+- Implemented `bfs(graph, start)` using `collections.deque` as a FIFO queue and a `visited` set to traverse nodes level by level while preventing duplicate visits or cycles.
+- Added helper functions to insert nodes and edges (`add_node`, `add_edge`) and display the graph structure (`display_graph`).
+- Demonstrated BFS traversal before and after adding a new node and edges, along with edge cases including an alternate start node, a disconnected component, a missing start node, and an empty graph.
 
-### Quick Branch Directory
+## Discussion Board Reflection
 
-| Unit | Topic Focus | Branch Link | Key Concepts / File |
-| :--- | :--- | :--- | :--- |
-| **Unit 1** | Object-Oriented Programming, Namespaces & Copying | [`unit1`](../../tree/unit1) | `unit1_discussion.py` — Inheritance, class variables, shallow vs. deep copy |
-| **Unit 2** | Stacks and Queues | [`unit2`](../../tree/unit2) | `unit2_discussion.py` — LIFO Stack & FIFO Queue implementations with deque |
-| **Unit 3** | Recursion & Linked Structures | [`unit3`](../../tree/unit3) | `unit3_discussion.py` - Recursive data parsing & traversal |
-| **Unit 4** | Binary Search Trees (BST) | [`unit4`](../../tree/unit4) | `unit4_discussion.py` — Recursive insert, search, in-order traversal & edge cases |
-| **Unit 5** | Searching Algorithms (Linear vs. Binary Search) | [`unit5`](../../tree/unit5) | `unit5_discussion.py` — Linear & binary search implementations, $O(n)$ vs $O(\log n)$ performance analysis, dataset size comparison & edge cases |
-| **Unit 6** | Hash Tables (Python Dictionaries) | [`unit6`](../../tree/unit6) | `unit6_discussion.py` — Key-value insertion, lookup, update, deletion, collision analysis & missing-key edge cases |
+While completing this assignment, I practiced representing graphs as adjacency lists and implementing Breadth-First Search with a FIFO queue and visited set to explore nodes level by level. A key challenge was making sure traversal handled edge cases like missing start nodes, empty graphs, and disconnected components safely without raising errors or looping infinitely, which I addressed by adding early guard checks and tracking visited nodes as they were added to the queue.
 
----
-
-## Usage & How to View
-
-You can switch between weekly submissions using the branch selector menu at the top left of the repository page, or clone a specific branch locally:
-
-```bash
-# Clone the repository
-git clone [https://github.com/alexroth323-berry/cmsc315_discussions.git](https://github.com/alexroth323-berry/cmsc315_discussions.git)
-
-# Switch to a specific unit's branch
-git checkout unit4
+Conceptually, BFS explores a graph layer by layer from the starting node using a queue, making it ideal for finding shortest paths in unweighted graphs or discovering nearby connections first, such as immediate friend or viewing recommendations. Depth-First Search (DFS), by contrast, follows a branch as far as possible before backtracking using a stack or recursion, which works well for tasks like maze solving, cycle detection, topological ordering, or exploring deep niche recommendation chains.
